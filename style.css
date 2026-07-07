@@ -1,0 +1,338 @@
+/* ============================================================
+   VARIÁVEIS DE COR
+   Pense nisso como a "paleta de tinta" do projeto: em vez de
+   escrever o código da cor toda vez, você dá um nome pra ela
+   (--marquee-gold) e usa o nome. Se um dia quiser trocar o tom
+   de dourado do site inteiro, muda em UM lugar só, aqui embaixo.
+   ============================================================ */
+:root {
+  --bg-void: #0d0d0f;        /* preto de sala de cinema escura */
+  --bg-panel: #18181b;       /* painel um pouco mais claro que o fundo */
+  --bg-panel-raised: #212124;
+  --marquee-gold: #f0b73e;   /* cor das lâmpadas do letreiro */
+  --curtain-red: #b23a34;    /* vermelho de cortina de veludo */
+  --paper: #f3ead9;          /* cor de ingresso/papel */
+  --text-dim: #9a958a;
+  --text-bright: var(--paper);
+  --border-soft: rgba(240, 183, 62, 0.18);
+}
+
+/* Reset básico: navegadores vêm com margens/paddings "de fábrica"
+   diferentes entre si. Zeramos tudo pra começar do zero, igual
+   quando você lixa uma parede antes de pintar. */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg-void);
+  color: var(--text-bright);
+  font-family: 'Inter', sans-serif;
+  line-height: 1.5;
+  padding-bottom: 4rem;
+}
+
+/* ============================================================
+   MARQUISE (cabeçalho)
+   ============================================================ */
+.marquee {
+  position: relative;
+  text-align: center;
+  padding: 4rem 1.5rem 3rem;
+  background:
+    radial-gradient(ellipse at top, rgba(240, 183, 62, 0.08), transparent 60%),
+    var(--bg-void);
+  border-bottom: 3px double var(--border-soft);
+}
+
+/* Fileira de "lâmpadas" decorativas — só uma faixa de pontinhos
+   dourados, feita com gradiente repetido (nenhuma imagem usada). */
+.marquee__bulbs {
+  height: 10px;
+  max-width: 480px;
+  margin: 0 auto 2rem;
+  background-image: radial-gradient(circle, var(--marquee-gold) 3px, transparent 3.5px);
+  background-size: 22px 10px;
+  background-repeat: repeat-x;
+  opacity: 0.8;
+  animation: bulbs-flicker 3s ease-in-out infinite;
+}
+
+@keyframes bulbs-flicker {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 0.9; }
+}
+
+.marquee__title {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  color: var(--marquee-gold);
+  text-shadow: 0 0 24px rgba(240, 183, 62, 0.35);
+}
+
+.marquee__subtitle {
+  max-width: 40ch;
+  margin: 1rem auto 0;
+  color: var(--text-dim);
+  font-size: 0.95rem;
+}
+
+/* ============================================================
+   PAINEL DE CONTROLE
+   ============================================================ */
+.control-panel {
+  max-width: 720px;
+  margin: -1.5rem auto 0;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  padding: 1.75rem;
+  display: grid;
+  gap: 1.5rem;
+  position: relative;
+  z-index: 2;
+}
+
+.control-panel label {
+  display: block;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-dim);
+  margin-bottom: 0.5rem;
+}
+
+.control-panel__key a {
+  color: var(--marquee-gold);
+  text-decoration: none;
+  font-normal: normal;
+  text-transform: none;
+  letter-spacing: normal;
+  margin-left: 0.4rem;
+}
+.control-panel__key a:hover { text-decoration: underline; }
+
+.key-row {
+  display: flex;
+  gap: 0.6rem;
+}
+
+#api-key {
+  flex: 1;
+  background: var(--bg-void);
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  padding: 0.7rem 0.9rem;
+  color: var(--text-bright);
+  font-family: 'Space Mono', monospace;
+  font-size: 0.85rem;
+}
+#api-key:focus {
+  outline: 2px solid var(--marquee-gold);
+  outline-offset: 1px;
+}
+
+.hint {
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  color: var(--text-dim);
+}
+.hint--ok { color: #7cbf7c; }
+.hint--error { color: var(--curtain-red); }
+
+/* Contador giratório de ano, tipo marcador de rolo de filme */
+.year-dial {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  justify-content: center;
+  background: var(--bg-void);
+  border: 1px solid var(--border-soft);
+  border-radius: 999px;
+  padding: 0.4rem;
+  width: fit-content;
+  margin: 0 auto;
+}
+
+.year-dial__number {
+  font-family: 'Space Mono', monospace;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--marquee-gold);
+  min-width: 4.5ch;
+  text-align: center;
+}
+
+/* ============================================================
+   BOTÕES
+   ============================================================ */
+.btn {
+  cursor: pointer;
+  border: none;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.btn:active { transform: scale(0.97); }
+.btn:focus-visible { outline: 2px solid var(--marquee-gold); outline-offset: 2px; }
+
+.btn--ghost {
+  background: transparent;
+  border: 1px solid var(--border-soft);
+  color: var(--text-bright);
+  border-radius: 8px;
+  padding: 0.7rem 1.1rem;
+  font-size: 0.85rem;
+}
+.btn--ghost:hover { border-color: var(--marquee-gold); }
+
+.btn--dial {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--bg-panel-raised);
+  color: var(--marquee-gold);
+  font-size: 1.2rem;
+  line-height: 1;
+}
+.btn--dial:hover { background: var(--marquee-gold); color: var(--bg-void); }
+
+.btn--primary {
+  background: var(--marquee-gold);
+  color: var(--bg-void);
+  border-radius: 999px;
+  padding: 1rem 1.5rem;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  width: 100%;
+}
+.btn--primary:hover { background: #ffcb5c; }
+
+/* ============================================================
+   RESULTADOS
+   ============================================================ */
+main {
+  max-width: 1100px;
+  margin: 3rem auto 0;
+  padding: 0 1.5rem;
+}
+
+.status-message {
+  text-align: center;
+  color: var(--text-dim);
+  padding: 2rem 0;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.75rem;
+}
+
+/*
+  CARTÃO-INGRESSO
+  A ideia: cada filme vira um "ingresso de cinema" — com borda
+  pontilhada (a linha picotada de destacar) e um "furo" redondo
+  de cada lado, feito só com CSS (nenhuma imagem de ingresso!).
+*/
+.ticket {
+  background: var(--paper);
+  color: #241f16;
+  border-radius: 10px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease;
+}
+.ticket:hover { transform: translateY(-4px) rotate(-0.5deg); }
+
+.ticket__poster {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  background: var(--bg-panel-raised);
+  display: block;
+}
+
+.ticket__perforation {
+  border-top: 2px dashed rgba(36, 31, 22, 0.35);
+  position: relative;
+  margin: 0 0.9rem;
+}
+/* Os dois "furos" nas laterais da linha picotada */
+.ticket__perforation::before,
+.ticket__perforation::after {
+  content: "";
+  position: absolute;
+  top: -8px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--bg-void);
+}
+.ticket__perforation::before { left: -1.2rem; }
+.ticket__perforation::after { right: -1.2rem; }
+
+.ticket__body {
+  padding: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  flex: 1;
+}
+
+.ticket__title {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 600;
+  font-size: 1.05rem;
+  line-height: 1.25;
+}
+
+.ticket__meta {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.78rem;
+  color: #5c5646;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+}
+
+.ticket__rating {
+  background: var(--curtain-red);
+  color: var(--paper);
+  border-radius: 5px;
+  padding: 0.15rem 0.45rem;
+  font-weight: 700;
+}
+
+/* ============================================================
+   RODAPÉ
+   ============================================================ */
+.site-footer {
+  max-width: 720px;
+  margin: 4rem auto 0;
+  text-align: center;
+  color: var(--text-dim);
+  font-size: 0.8rem;
+  padding: 0 1.5rem;
+}
+.site-footer a { color: var(--marquee-gold); }
+
+/* Respeita quem prefere menos movimento na tela */
+@media (prefers-reduced-motion: reduce) {
+  .marquee__bulbs { animation: none; }
+  .ticket:hover { transform: none; }
+}
+
+/* Telas pequenas: painel gruda nas bordas */
+@media (max-width: 600px) {
+  .control-panel { margin: -1rem 1rem 0; }
+}

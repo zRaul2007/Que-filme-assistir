@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<!--
+  Pense neste arquivo como a PLANTA de uma casa.
+  Ele diz "aqui vai uma parede, aqui vai uma porta" — mas não pinta
+  nem decora nada. Quem pinta é o style.css. Quem liga a luz e faz
+  as coisas se moverem é o script.js.
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Qual filme eu vejo hoje?</title>
+
+  <!-- Fontes do Google: uma condensada (estilo letreiro de cinema)
+       e uma normal (para textos de leitura) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ======================================================
+       MARQUISE (o "letreiro" luminoso de cinema, lá em cima)
+       ====================================================== -->
+  <header class="marquee">
+    <div class="marquee__bulbs" aria-hidden="true"></div>
+    <h1 class="marquee__title">Qual filme<br>eu vejo hoje?</h1>
+    <p class="marquee__subtitle">
+      Escolha um ano e veja os filmes mais populares lançados nele —
+      como se você estivesse folheando o catálogo da bilheteria.
+    </p>
+  </header>
+
+  <!-- ======================================================
+       PAINEL DE CONTROLE (chave da API + seletor de ano)
+       ====================================================== -->
+  <section class="control-panel">
+
+    <!-- Passo 1: a chave da API.
+         Pense na chave como o "ingresso" que você mostra na
+         catraca antes de entrar: sem ela, o TMDB não te deixa
+         passar e pegar os dados dos filmes. -->
+    <div class="control-panel__key">
+      <label for="api-key">
+        Sua chave da API (TMDB)
+        <a href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener">
+          Como conseguir a minha? →
+        </a>
+      </label>
+      <div class="key-row">
+        <input
+          type="password"
+          id="api-key"
+          placeholder="Cole aqui sua API Key (v3 auth)"
+          autocomplete="off"
+        >
+        <button id="save-key-btn" class="btn btn--ghost" type="button">Salvar</button>
+      </div>
+      <p class="hint" id="key-status">Nenhuma chave salva ainda.</p>
+    </div>
+
+    <!-- Passo 2: o "contador de rolo de filme" para escolher o ano.
+         Funciona como o marcador giratório de uma velha
+         câmera de cinema: um botão "-", um número, um botão "+". -->
+    <div class="control-panel__year">
+      <label>Ano</label>
+      <div class="year-dial">
+        <button id="year-minus" class="btn btn--dial" type="button" aria-label="Ano anterior">−</button>
+        <span id="year-display" class="year-dial__number">2018</span>
+        <button id="year-plus" class="btn btn--dial" type="button" aria-label="Próximo ano">+</button>
+      </div>
+    </div>
+
+    <button id="search-btn" class="btn btn--primary" type="button">
+      Ver os melhores de <span id="search-year-label">2018</span>
+    </button>
+  </section>
+
+  <!-- ======================================================
+       RESULTADOS
+       Esta div começa vazia. O script.js é quem vai "encher"
+       ela com os cartões de filme, um por um, depois da busca.
+       ====================================================== -->
+  <main>
+    <p id="status-message" class="status-message">
+      Cole sua chave da API acima e clique em "Ver os melhores" para começar.
+    </p>
+    <div id="results-grid" class="results-grid"></div>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      Feito por curiosidade e inspirado na ideia de listar os filmes
+      mais populares por ano — só que aqui, em vez de fazer scraping
+      direto do IMDb, usamos a API pública e legal do
+      <a href="https://www.themoviedb.org/" target="_blank" rel="noopener">TMDB</a>.
+    </p>
+  </footer>
+
+  <!-- O script fica por último de propósito: assim, quando ele roda,
+       todo o HTML acima já existe e pode ser encontrado/manipulado. -->
+  <script src="script.js"></script>
+</body>
+</html>
