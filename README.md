@@ -84,13 +84,6 @@ você já tem.
 - **Separação de responsabilidades**: HTML só estrutura, CSS só
   estiliza, JS só se comporta — facilita muito debugar depois.
 
-## 🔮 Possíveis próximos passos
-
-- Adicionar um campo de busca por nome de filme.
-- Salvar filmes "favoritos" (dá pra usar o mesmo `localStorage`).
-- Trocar o pôster por um modal com sinopse ao clicar no cartão.
-- Adicionar paginação para ver além dos 20 primeiros resultados.
-
 ---
 Inspirado no artigo *"Which movie should I watch? Scraping Top 50
 Movies on IMDb using BeautifulSoup, Python"*, de Nishant Sahoo —
